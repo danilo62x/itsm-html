@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>ITSM — Ativos &amp; Service Desk</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/itsm.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    const EVENT_ICON = { created: 'plus', assigned: 'user', maintenance: 'sliders', status: 'refresh-cw', note: 'file-text' };
+    let editingId = null;
+
+    function tableColumns() {
+      const t = UI.t;
+      return [
+        { key: 'name', header: t('assets.columns.asset'), render: (a) =>
+          '<div class="flex items-center gap-3">' + UI.assetTypeIcon(a.type, { boxed: true }) + '<div><p class="font-medium text-heading">' + a.name + '</p><p class="text-xs text-muted">' + a.tag + ' · ' + a.manufacturer + '</p></div></div>' },
+        { key: 'type', header: t('assets.columns.type'), render: (a) => t('assetTypes.' + a.type) },
+        { key: 'status', header: t('assets.columns.status'), render: (a) => UI.statusPill(a.status) },
+        { key: 'owner', header: t('assets.columns.owner'), render: (a) => a.owner || '—' },
+        { key: 'department', header: t('assets.columns.department'), render: (a) => t('departments.' + Data.getDepartment(a.department).nameKey) },
+        { key: 'cost', header: t('assets.columns.cost'), render: (a) => UI.fmtCurrency(a.cost) },
+        { key: 'actions', header: '', sortable: false, render: () =>
+          '<span class="inline-flex items-center gap-1 text-sm font-medium text-brand-600">' + t('common.details') + UI.icon('chevron-right', { size: 14 }) + '</span>' },
+      ];
+    }
+
+    function assetModalBody(asset) {
+      const t = UI.t;
+      const field = 'h-11 w-full rounded-lg border border-themed bg-card-bg px-3 text-sm text-body focus-ring surface-card';
+      const label = 'mb-2 block text-sm font-medium text-heading';
+      const a = asset || { tag: '', name: '', type: 'notebook', status: 'estoque', owner: '', department: Data.DEPARTMENTS[0].id, manufacturer: '', model: '', cost: 0 };
+      const opt = (v, lbl, sel) => '<option value="' + v + '" ' + (sel ? 'selected' : '') + '>' + lbl + '</option>';
+      return (
+        '<form data-asset-form class="space-y-4">' +
+        '<div class="grid grid-cols-1 gap-4 sm:grid-cols-2"><div><label class="' + label + '">' + t('assets.columns.tag') + '</label><input name="tag" value="' + a.tag + '" placeholder="NB-0099" class="' + field + '"/></div>' +
+        '<div><label class="' + label + '">' + t('assets.columns.asset') + '</label><input name="name" value="' + a.name + '" placeholder="' + t('assets.namePlaceholder') + '" class="' + field + '"/></div></div>' +
+        '<div class="grid grid-cols-1 gap-4 sm:grid-cols-2"><div><label class="' + label + '">' + t('assets.columns.type') + '</label><select name="type" class="' + field + '">' + Data.ASSET_TYPES.map((ty) => opt(ty, t('assetTypes.' + ty), ty === a.type)).join('') + '</select></div>' +
+        '<div><label class="' + label + '">' + t('assets.columns.status') + '</label><select name="status" class="' + field + '">' + Data.ASSET_STATUSES.map((st) => opt(st, t('assetStatuses.' + st), st === a.status)).join('') + '</select></div></div>' +
+        '<div class="grid grid-cols-1 gap-4 sm:grid-cols-2"><div><label class="' + label + '">' + t('assets.manufacturer') + '</label><input name="manufacturer" value="' + a.manufacturer + '" placeholder="Dell" class="' + field + '"/></div>' +
+        '<div><label class="' + label + '">' + t('assets.model') + '</label><input name="model" value="' + a.model + '" placeholder="Latitude 5440" class="' + field + '"/></div></div>' +
+        '<div class="grid grid-cols-1 gap-4 sm:grid-cols-3"><div><label class="' + label + '">' + t('assets.columns.department') + '</label><select name="department" class="' + field + '">' + Data.DEPARTMENTS.map((d) => opt(d.id, t('departments.' + d.nameKey), d.id === a.department)).join('') + '</select></div>' +
+        '<div><label class="' + label + '">' + t('assets.columns.owner') + '</label><select name="owner" class="' + field + '">' + opt('', t('assets.noOwner'), !a.owner) + Data.TEAM_MEMBERS.map((o) => opt(o, o, o === a.owner)).join('') + '</select></div>' +
+        '<div><label class="' + label + '">' + t('assets.columns.cost') + '</label><input name="cost" type="number" min="0" value="' + a.cost + '" class="' + field + '"/></div></div>' +
+        '<p data-form-error class="hidden text-sm text-error-600"></p>' +
+        '</form>'
+      );
+    }
+
+    function openAssetModal(asset) {
+      const t = UI.t;
+      editingId = asset ? asset.id : null;
+      const footer =
+        '<button type="button" data-modal-close class="rounded-lg border border-themed px-4 py-2 text-sm font-medium text-body hover:bg-gray-50 dark:hover:bg-gray-800">' + t('common.cancel') + '</button>' +
+        '<button type="button" data-asset-save class="rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white hover:bg-brand-600">' + (asset ? t('common.save') : t('assets.create')) + '</button>';
+      const wrap = document.getElementById('asset-modal');
+      wrap.querySelector('[data-modal-title]').textContent = asset ? t('assets.editTitle') : t('assets.newTitle');
+      wrap.querySelector('[data-modal-body]').innerHTML = assetModalBody(asset);
+      wrap.querySelector('[data-modal-footer]').innerHTML = footer;
+      wrap.querySelector('[data-asset-save]').addEventListener('click', saveAsset);
+      UI.openModal('asset-modal');
+    }
+
+    function saveAsset() {
+      const t = UI.t;
+      const form = document.querySelector('[data-asset-form]');
+      const err = form.querySelector('[data-form-error]');
+      const payload = {
+        tag: form.tag.value.trim(),
+        name: form.name.value.trim(),
+        type: form.type.value,
+        status: form.status.value,
+        owner: form.owner.value || null,
+        department: form.department.value,
+        manufacturer: form.manufacturer.value.trim(),
+        model: form.model.value.trim(),
+        cost: Number(form.cost.value),
+      };
+      if (!payload.tag) return showErr(err, t('assets.errors.tag'));
+      if (!payload.name) return showErr(err, t('assets.errors.name'));
+      if (isNaN(payload.cost) || payload.cost < 0) return showErr(err, t('assets.errors.cost'));
+      if (editingId) { Itsm.updateAsset(editingId, payload); UI.notify(t('assets.updated'), 'success'); }
+      else { Itsm.addAsset(payload); UI.notify(t('assets.created'), 'success'); }
+      UI.closeModal('asset-modal');
+    }
+    function showErr(el, msg) { el.textContent = msg; el.classList.remove('hidden'); }
+
+    function openAssetDrawer(id) {
+      const t = UI.t;
+      const a = Itsm.getAsset(id);
+      if (!a) return;
+      const warrantyDays = Query.daysUntil(a.warrantyUntil);
+      const specs = a.specs.length
+        ? '<div><h4 class="mb-3 text-sm font-semibold text-heading">' + t('assets.specs') + '</h4><ul class="divide-themed rounded-xl border border-themed">' +
+          a.specs.map((sp) => '<li class="flex items-center justify-between px-4 py-2.5 text-sm"><span class="text-muted">' + sp.label + '</span><span class="font-medium text-body">' + sp.value + '</span></li>').join('') + '</ul></div>'
+        : '';
+      const history = '<div><h4 class="mb-3 text-sm font-semibold text-heading">' + t('assets.history') + '</h4><ol class="space-y-3">' +
+        a.history.map((e) => '<li class="flex gap-3"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-100 text-muted dark:bg-gray-800">' + UI.icon(EVENT_ICON[e.kind] || 'activity', { size: 14 }) + '</span><div><p class="text-sm text-body">' + t('assets.events.' + e.kind, { detail: e.detail }) + '</p><p class="text-xs text-muted">' + UI.fmtDate(e.at) + '</p></div></li>').join('') + '</ol></div>';
+      const statusBtns = Data.ASSET_STATUSES.map((st) =>
+        '<button type="button" data-set-status="' + st + '" ' + (st === a.status ? 'disabled' : '') + ' class="rounded-lg border px-3 py-1.5 text-sm font-medium transition ' + (st === a.status ? 'border-brand-500 bg-brand-50 text-brand-600 dark:bg-brand-500/15' : 'border-themed text-body hover:bg-gray-50 dark:hover:bg-gray-800') + '">' + t('assetStatuses.' + st) + '</button>'
+      ).join('');
+
+      const body =
+        '<div class="space-y-6">' +
+        '<div class="flex items-start gap-4">' + UI.assetTypeIcon(a.type, { boxed: true, size: 24 }) + '<div class="min-w-0 flex-1"><h3 class="text-lg font-semibold text-heading">' + a.name + '</h3><p class="text-sm text-muted">' + a.manufacturer + ' · ' + a.model + '</p><div class="mt-2">' + UI.statusPill(a.status) + '</div></div><button type="button" data-edit-asset class="inline-flex items-center gap-1.5 rounded-lg border border-themed px-3 py-1.5 text-sm font-medium text-body transition hover:bg-gray-50 dark:hover:bg-gray-800">' + UI.icon('edit', { size: 14 }) + ' ' + t('common.edit') + '</button></div>' +
+        '<dl class="grid grid-cols-2 gap-4 rounded-xl border border-themed p-4 text-sm">' +
+        '<div><dt class="text-xs text-muted">' + t('assets.columns.type') + '</dt><dd class="mt-0.5 font-medium text-body">' + t('assetTypes.' + a.type) + '</dd></div>' +
+        '<div><dt class="text-xs text-muted">' + t('assets.columns.department') + '</dt><dd class="mt-0.5 font-medium text-body">' + t('departments.' + Data.getDepartment(a.department).nameKey) + '</dd></div>' +
+        '<div><dt class="text-xs text-muted">' + t('assets.columns.owner') + '</dt><dd class="mt-0.5 font-medium text-body">' + (a.owner || '—') + '</dd></div>' +
+        '<div><dt class="text-xs text-muted">' + t('assets.columns.cost') + '</dt><dd class="mt-0.5 font-medium text-body">' + UI.fmtCurrency(a.cost) + '</dd></div>' +
+        '<div><dt class="text-xs text-muted">' + t('assets.acquiredAt') + '</dt><dd class="mt-0.5 font-medium text-body">' + UI.fmtDate(a.acquiredAt) + '</dd></div>' +
+        '<div><dt class="text-xs text-muted">' + t('assets.warranty') + '</dt><dd class="mt-0.5 font-medium ' + (warrantyDays < 0 ? 'text-error-600 dark:text-error-500' : 'text-body') + '">' + UI.fmtDate(a.warrantyUntil) + '</dd></div>' +
+        '</dl>' + specs + history +
+        '<div><h4 class="mb-3 text-sm font-semibold text-heading">' + t('assets.quickStatus') + '</h4><div class="flex flex-wrap gap-2">' + statusBtns + '</div></div>' +
+        '</div>';
+
+      const wrap = document.getElementById('asset-drawer');
+      wrap.querySelector('[data-drawer-title]').textContent = a.tag;
+      wrap.querySelector('[data-drawer-body]').innerHTML = body;
+      wrap.querySelector('[data-edit-asset]').addEventListener('click', () => { UI.closeDrawer('asset-drawer'); openAssetModal(a); });
+      wrap.querySelectorAll('[data-set-status]').forEach((b) => b.addEventListener('click', () => {
+        Itsm.setAssetStatus(a.id, b.getAttribute('data-set-status'));
+        UI.notify(t('assets.statusChanged'), 'success');
+        UI.closeDrawer('asset-drawer');
+      }));
+      UI.openDrawer('asset-drawer');
+    }
+
+    window.onFilterChange = function () {
+      document.getElementById('filterbar-wrap').innerHTML = UI.filterBar('assets');
+      UI.setTableRows('assets-table', Query.filterAssets(Itsm.get().assets, Itsm.get().assetFilters));
+    };
+
+    window.renderPage = function () {
+      const t = UI.t;
+      const action = '<button type="button" data-new-asset class="flex h-10 items-center gap-2 rounded-lg bg-brand-500 px-4 text-sm font-medium text-white transition hover:bg-brand-600">' + UI.icon('plus', { size: 16 }) + ' ' + t('assets.new') + '</button>';
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({ title: t('assets.title'), subtitle: t('assets.subtitle'), crumbs: [{ label: t('appNav.dashboard'), href: 'app.html' }, { label: t('assets.title') }], action }) +
+        '<div id="filterbar-wrap">' + UI.filterBar('assets') + '</div>' +
+        UI.dataTable({ id: 'assets-table', columns: tableColumns(), rows: Query.filterAssets(Itsm.get().assets, Itsm.get().assetFilters), pageSize: 10, onRowClick: openAssetDrawer }) +
+        UI.modal('asset-modal', { size: 'lg', footer: ' ' }) +
+        UI.drawer('asset-drawer', {});
+      UI.renderTable('assets-table');
+      document.querySelector('[data-new-asset]').addEventListener('click', () => openAssetModal(null));
+    };
+
+    // Re-render the table when the store changes (e.g. add/edit/status).
+    Itsm.subscribe(function () {
+      if (document.getElementById('assets-table')) UI.setTableRows('assets-table', Query.filterAssets(Itsm.get().assets, Itsm.get().assetFilters));
+    });
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

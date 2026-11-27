@@ -1,0 +1,463 @@
+{
+  "brand": "Nimbus IT",
+  "common": {
+    "search": "Buscar",
+    "clear": "Limpiar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "edit": "Editar",
+    "create": "Crear",
+    "details": "Detalles",
+    "viewAll": "Ver todo",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "noResults": "No se encontraron resultados",
+    "showing": "Mostrando {{from}}–{{to}} de {{total}}",
+    "theme": "Tema"
+  },
+  "nav": {
+    "features": "Funciones",
+    "pricing": "Precios",
+    "about": "Acerca de",
+    "contact": "Contacto",
+    "login": "Entrar",
+    "appArea": "Área de TI"
+  },
+  "appNav": {
+    "main": "Principal",
+    "manage": "Gestión",
+    "system": "Sistema",
+    "dashboard": "Panel",
+    "assets": "Activos / CMDB",
+    "incidents": "Incidentes",
+    "changes": "Cambios",
+    "licenses": "Licencias",
+    "inventory": "Inventario",
+    "settings": "Ajustes",
+    "collapse": "Contraer menú",
+    "logout": "Salir",
+    "notifications": "Notificaciones",
+    "searchPlaceholder": "Buscar activos, incidentes...",
+    "proTitle": "CMDB",
+    "proDesc": "Mantén tu inventario actualizado",
+    "manageCmdb": "Gestionar activos"
+  },
+  "notifications": {
+    "newIncident": "Nuevo incidente {{name}}",
+    "slaBreach": "SLA incumplido en {{name}}",
+    "changeApproval": "Cambio {{name}} pendiente de aprobación"
+  },
+  "assetTypes": {
+    "notebook": "Portátil",
+    "desktop": "Escritorio",
+    "servidor": "Servidor",
+    "rede": "Red",
+    "mobile": "Móvil",
+    "software": "Software"
+  },
+  "assetStatuses": {
+    "em-uso": "En uso",
+    "estoque": "En stock",
+    "manutencao": "Mantenimiento",
+    "baixado": "Dado de baja"
+  },
+  "incidentStatuses": {
+    "aberto": "Abierto",
+    "em-andamento": "En curso",
+    "resolvido": "Resuelto"
+  },
+  "priorities": {
+    "baixa": "Baja",
+    "media": "Media",
+    "alta": "Alta",
+    "critica": "Crítica"
+  },
+  "incidentCategories": {
+    "hardware": "Hardware",
+    "software": "Software",
+    "rede": "Red",
+    "acesso": "Acceso",
+    "email": "Correo",
+    "seguranca": "Seguridad"
+  },
+  "changeTypes": {
+    "normal": "Normal",
+    "emergencial": "Emergencia",
+    "padrao": "Estándar"
+  },
+  "changeStatuses": {
+    "solicitada": "Solicitado",
+    "aprovada": "Aprobado",
+    "em-implementacao": "En implementación",
+    "concluida": "Completado"
+  },
+  "risks": {
+    "baixo": "Riesgo bajo",
+    "medio": "Riesgo medio",
+    "alto": "Riesgo alto"
+  },
+  "licenseStatuses": {
+    "ativa": "Activa",
+    "a-vencer": "Por vencer",
+    "vencida": "Vencida"
+  },
+  "departments": {
+    "it": "TI",
+    "finance": "Finanzas",
+    "hr": "RR. HH.",
+    "sales": "Ventas",
+    "marketing": "Marketing",
+    "operations": "Operaciones"
+  },
+  "sla": {
+    "met": "SLA cumplido",
+    "dueIn": "Vence en {{time}}",
+    "breachedBy": "Incumplido hace {{time}}",
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h"
+  },
+  "landing": {
+    "hero": {
+      "badge": "Plataforma ITSM completa",
+      "title": "Gestiona activos, incidentes y cambios en un solo lugar",
+      "subtitle": "Del inventario de TI al service desk: controla tu CMDB, cumple SLAs y mantén licencias y contratos al día.",
+      "ctaPrimary": "Abrir panel",
+      "ctaSecondary": "Ver funciones",
+      "noCard": "Sin tarjeta de crédito · Demo instantánea"
+    },
+    "stats": {
+      "assets": "Activos gestionados",
+      "sla": "Cumplimiento de SLA",
+      "incidents": "Reducción de incidentes",
+      "uptime": "Disponibilidad"
+    },
+    "features": {
+      "title": "Todo lo que tu equipo de TI necesita",
+      "subtitle": "Una suite integrada para la gestión de activos y servicios de TI.",
+      "items": {
+        "cmdb": { "title": "Inventario & CMDB", "desc": "Registra cada activo con etiqueta, estado, responsable e historial." },
+        "incidents": { "title": "Incidentes con SLA", "desc": "Registra, prioriza y sigue incidentes con plazos automáticos." },
+        "changes": { "title": "Gestión de cambios", "desc": "Flujo de aprobación con evaluación de riesgo y ventana de mantenimiento." },
+        "licenses": { "title": "Licencias & contratos", "desc": "Controla usado/total y recibe avisos antes de cada vencimiento." },
+        "inventory": { "title": "Inventario por área", "desc": "Visualiza la distribución de activos por departamento y tipo." },
+        "security": { "title": "Seguridad & control", "desc": "Auditoría, permisos y visibilidad total del parque." }
+      }
+    },
+    "how": {
+      "title": "Cómo funciona",
+      "subtitle": "Empieza a gestionar tu parque de TI en minutos.",
+      "steps": {
+        "s1": { "title": "Registra tus activos", "desc": "Importa o añade tus equipos al CMDB." },
+        "s2": { "title": "Sigue incidentes", "desc": "Vincula incidentes a activos y cumple los SLAs." },
+        "s3": { "title": "Controla cambios", "desc": "Aprueba cambios y mantén las licencias siempre válidas." }
+      }
+    },
+    "faqTitle": "Preguntas frecuentes",
+    "faq": {
+      "q1": "¿Necesito instalar algo?",
+      "a1": "No. Es una demo 100% en el navegador, con datos de ejemplo guardados localmente.",
+      "q2": "¿Los datos son reales?",
+      "a2": "Los datos son ficticios y sirven para demostrar flujos de gestión de activos y service desk.",
+      "q3": "¿Puedo usarlo en portugués, inglés y español?",
+      "a3": "Sí, la interfaz está totalmente traducida a pt-BR, inglés y español."
+    },
+    "cta": {
+      "title": "¿Listo para organizar tu TI?",
+      "subtitle": "Empieza ahora y obtén visibilidad total de tu parque de activos.",
+      "button": "Crear cuenta gratis"
+    },
+    "footer": {
+      "tagline": "Plataforma de ITSM y gestión de activos de TI para equipos que quieren control total.",
+      "rights": "Todos los derechos reservados.",
+      "docs": "Documentación",
+      "help": "Ayuda",
+      "privacy": "Privacidad"
+    }
+  },
+  "features": {
+    "title": "Funciones de la plataforma",
+    "subtitle": "Todo lo que necesitas para gestionar el ciclo de vida de tus activos y servicios de TI.",
+    "detail": {
+      "discovery": { "title": "Descubrimiento de activos", "desc": "Mapea hardware y software con especificaciones detalladas." },
+      "sla": { "title": "SLAs automáticos", "desc": "Plazos por prioridad con alertas de incumplimiento en tiempo real." },
+      "reports": { "title": "Informes & paneles", "desc": "Métricas de incidentes, activos y licencias en un solo lugar." },
+      "automation": { "title": "Flujos de cambio", "desc": "Aprobación, implementación y conclusión estandarizadas." }
+    }
+  },
+  "pricing": {
+    "title": "Planes para cada tamaño de TI",
+    "subtitle": "Elige el plan ideal y escala a medida que crece tu operación.",
+    "popular": "Más popular",
+    "free": "Gratis",
+    "perAgent": "/agente/mes",
+    "cta": "Empezar ahora",
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "desc": "Para equipos pequeños que empiezan a organizar la TI.",
+        "features": { "f1": "Hasta 100 activos", "f2": "Incidentes ilimitados", "f3": "1 administrador" }
+      },
+      "team": {
+        "name": "Team",
+        "desc": "Para equipos de TI en crecimiento.",
+        "features": { "f1": "Activos ilimitados", "f2": "Gestión de cambios", "f3": "Control de licencias", "f4": "SLAs personalizados", "f5": "Informes avanzados" }
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "desc": "Para grandes parques con gobernanza estricta.",
+        "features": { "f1": "Todo de Team", "f2": "SSO & SAML", "f3": "Auditoría", "f4": "API completa", "f5": "Soporte dedicado", "f6": "SLA contractual" }
+      }
+    },
+    "faq": {
+      "q1": "¿Puedo cambiar de plan después?",
+      "a1": "Sí, puedes subir o bajar de plan en cualquier momento.",
+      "q2": "¿Hay periodo de prueba?",
+      "a2": "El plan Starter es gratis para siempre, sin tarjeta.",
+      "q3": "¿Cómo funciona el cobro?",
+      "a3": "El cobro es mensual por agente, con descuento en el plan anual."
+    }
+  },
+  "about": {
+    "title": "Acerca de Nimbus IT",
+    "subtitle": "Ayudamos a los equipos de TI a ganar control y visibilidad sobre sus activos y servicios.",
+    "stats": {
+      "founded": "Fundada en",
+      "customers": "Clientes",
+      "assets": "Activos gestionados",
+      "countries": "Países"
+    },
+    "missionTitle": "Nuestra misión",
+    "missionBody": "Creemos que la gestión de TI debe ser simple, transparente y basada en datos. Nuestra plataforma unifica CMDB, incidentes, cambios y licencias para que tu equipo se enfoque en lo importante: mantener la operación en marcha.",
+    "values": {
+      "reliability": { "title": "Fiabilidad", "desc": "Disponibilidad y precisión ante todo." },
+      "speed": { "title": "Agilidad", "desc": "Resuelve incidentes y cambios con rapidez." },
+      "people": { "title": "Personas", "desc": "Tecnología al servicio de los equipos." }
+    }
+  },
+  "contact": {
+    "title": "Habla con nosotros",
+    "subtitle": "Resuelve dudas sobre la plataforma o solicita una demo.",
+    "info": {
+      "email": "Correo",
+      "phone": "Teléfono",
+      "address": "Dirección",
+      "addressValue": "Av. Paulista, 1000 — São Paulo, BR"
+    },
+    "form": {
+      "name": "Nombre",
+      "email": "Correo",
+      "subject": "Asunto",
+      "message": "Mensaje",
+      "send": "Enviar mensaje",
+      "sending": "Enviando...",
+      "success": "¡Mensaje enviado con éxito!",
+      "errors": {
+        "name": "Indica tu nombre",
+        "email": "Indica un correo válido",
+        "subject": "Indica el asunto",
+        "message": "El mensaje debe tener al menos 10 caracteres"
+      }
+    }
+  },
+  "auth": {
+    "loginTitle": "Accede al panel",
+    "loginSubtitle": "Entra con tu cuenta del equipo de TI.",
+    "loginCta": "Entrar",
+    "loggingIn": "Entrando...",
+    "loginError": "No se pudo entrar. Verifica los datos.",
+    "loginSuccess": "¡Bienvenido de nuevo!",
+    "registerTitle": "Crear cuenta",
+    "registerSubtitle": "Empieza a gestionar tu parque de TI.",
+    "registerCta": "Crear cuenta",
+    "registering": "Creando...",
+    "registerSuccess": "¡Cuenta creada con éxito!",
+    "email": "Correo",
+    "password": "Contraseña",
+    "name": "Nombre",
+    "remember": "Recordarme",
+    "forgot": "Olvidé mi contraseña",
+    "noAccount": "¿No tienes cuenta?",
+    "hasAccount": "¿Ya tienes cuenta?",
+    "agree": "Acepto los términos de uso y la política de privacidad.",
+    "errors": { "agree": "Debes aceptar los términos para continuar." },
+    "demoTitle": "Cuenta de demostración",
+    "demoHint": "Cualquier correo/contraseña también funciona."
+  },
+  "dashboard": {
+    "title": "Panel",
+    "welcome": "Hola, {{name}}. Aquí está el panorama de tu TI.",
+    "kpis": {
+      "openIncidents": "Incidentes abiertos",
+      "activeAssets": "Activos activos",
+      "sla": "Cumplimiento de SLA",
+      "pendingChanges": "Cambios pendientes",
+      "breached": "{{count}} con SLA incumplido",
+      "expiring": "{{count}} licencias por vencer"
+    },
+    "incidentsTitle": "Incidentes por periodo",
+    "assetsByType": "Activos por tipo",
+    "recentIncidents": "Incidentes recientes",
+    "expiringLicenses": "Licencias por vencer",
+    "opened": "Abiertos",
+    "resolved": "Resueltos",
+    "period": { "week": "Semana", "month": "Mes" }
+  },
+  "assets": {
+    "title": "Activos / CMDB",
+    "subtitle": "Inventario completo de los elementos de configuración.",
+    "new": "Nuevo activo",
+    "newTitle": "Registrar activo",
+    "editTitle": "Editar activo",
+    "create": "Registrar",
+    "created": "¡Activo registrado con éxito!",
+    "updated": "¡Activo actualizado!",
+    "statusChanged": "¡Estado del activo actualizado!",
+    "searchPlaceholder": "Buscar por nombre, etiqueta, fabricante...",
+    "namePlaceholder": "Portátil Dell Latitude",
+    "noOwner": "Sin responsable",
+    "manufacturer": "Fabricante",
+    "model": "Modelo",
+    "acquiredAt": "Adquisición",
+    "warranty": "Garantía hasta",
+    "specs": "Especificaciones",
+    "history": "Historial",
+    "quickStatus": "Cambiar estado",
+    "columns": {
+      "asset": "Activo",
+      "tag": "Etiqueta",
+      "type": "Tipo",
+      "status": "Estado",
+      "owner": "Responsable",
+      "department": "Departamento",
+      "cost": "Costo"
+    },
+    "events": {
+      "created": "Activo creado ({{detail}})",
+      "assigned": "Asignado a {{detail}}",
+      "maintenance": "Mantenimiento: {{detail}}",
+      "status": "Estado cambiado a {{detail}}",
+      "note": "{{detail}}"
+    },
+    "filters": {
+      "allTypes": "Todos los tipos",
+      "allStatuses": "Todos los estados",
+      "allDepartments": "Todos los departamentos"
+    },
+    "errors": {
+      "tag": "Indica la etiqueta",
+      "name": "Indica el nombre del activo",
+      "cost": "Indica un costo válido"
+    }
+  },
+  "incidents": {
+    "title": "Incidentes",
+    "subtitle": "Registro y seguimiento de incidentes con SLA.",
+    "searchPlaceholder": "Buscar por título, ref, solicitante...",
+    "unassigned": "Sin asignar",
+    "assigned": "¡Responsable actualizado!",
+    "statusChanged": "¡Estado actualizado!",
+    "category": "Categoría",
+    "createdAt": "Abierto el",
+    "resolutionDue": "Plazo de resolución",
+    "linkedAsset": "Activo vinculado",
+    "noAsset": "Ningún activo vinculado a este incidente.",
+    "changeStatus": "Cambiar estado",
+    "columns": {
+      "title": "Incidente",
+      "priority": "Prioridad",
+      "status": "Estado",
+      "sla": "SLA",
+      "assignee": "Responsable",
+      "requester": "Solicitante"
+    },
+    "filters": {
+      "allStatuses": "Todos los estados",
+      "allPriorities": "Todas las prioridades",
+      "allCategories": "Todas las categorías"
+    }
+  },
+  "changes": {
+    "title": "Cambios",
+    "subtitle": "Tablero de solicitudes de cambio por estado.",
+    "approve": "Aprobar",
+    "approved": "¡Cambio {{ref}} aprobado!",
+    "moved": "Movido a {{stage}}",
+    "empty": "Sin cambios",
+    "advance": "Avanzar etapa",
+    "window": "Ventana de mantenimiento",
+    "affectedAssets": "Activos afectados",
+    "columns": {
+      "requester": "Solicitante",
+      "approver": "Aprobador",
+      "status": "Estado"
+    }
+  },
+  "licenses": {
+    "title": "Licencias & Contratos",
+    "subtitle": "Control de uso, vencimientos y costos.",
+    "renew": "Renovar",
+    "renewed": "¡{{software}} renovada por 12 meses!",
+    "inDays": "En {{count}} días",
+    "expiredAgo": "Vencida hace {{count}} días",
+    "kpis": {
+      "total": "Licencias",
+      "seats": "Asientos en uso",
+      "expiring": "Por vencer (30d)",
+      "annualCost": "Costo anual"
+    },
+    "filters": { "all": "Todas" },
+    "columns": {
+      "software": "Software",
+      "usage": "Uso",
+      "expiry": "Vencimiento",
+      "cost": "Costo anual"
+    }
+  },
+  "inventory": {
+    "title": "Inventario",
+    "subtitle": "Distribución de activos por departamento y tipo.",
+    "byDepartment": "Activos por departamento",
+    "byType": "Activos por tipo",
+    "count": "Cantidad",
+    "matrixTitle": "Matriz departamento x tipo",
+    "department": "Departamento",
+    "total": "Total"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "subtitle": "Gestiona tu perfil, organización y preferencias.",
+    "saved": "¡Cambios guardados!",
+    "tabs": {
+      "profile": "Perfil",
+      "org": "Organización",
+      "categories": "Categorías",
+      "notifications": "Notificaciones"
+    },
+    "profile": { "name": "Nombre", "email": "Correo", "role": "Cargo" },
+    "org": { "name": "Nombre de la organización", "domain": "Dominio", "timezone": "Zona horaria" },
+    "categories": { "desc": "Categorías de incidentes disponibles en tu organización." },
+    "notifications": {
+      "slaBreach": { "title": "Incumplimiento de SLA", "desc": "Avisar cuando un incidente incumpla el plazo." },
+      "newIncident": { "title": "Nuevo incidente", "desc": "Avisar en cada nuevo incidente registrado." },
+      "changeApproval": { "title": "Aprobación de cambio", "desc": "Avisar cuando un cambio espere aprobación." },
+      "weeklyReport": { "title": "Informe semanal", "desc": "Recibir un resumen semanal por correo." }
+    },
+    "resetTitle": "Restaurar datos de demostración",
+    "resetDesc": "Vuelve todos los activos, incidentes, cambios y licencias al estado inicial.",
+    "resetButton": "Restaurar",
+    "resetDone": "¡Datos de demostración restaurados!"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "desc": "La página que buscas no existe o fue movida.",
+    "home": "Ir al inicio",
+    "dashboard": "Ir al panel"
+  },
+  "cookie": {
+    "title": "Usamos cookies",
+    "desc": "Usamos cookies para mejorar tu experiencia.",
+    "policy": "Política de cookies",
+    "accept": "Aceptar",
+    "decline": "Rechazar"
+  }
+}

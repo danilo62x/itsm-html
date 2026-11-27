@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>ITSM — Ativos &amp; Service Desk</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/itsm.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    function renderBoard() {
+      const t = UI.t;
+      const grouped = Query.changesByStage(Itsm.get().changes);
+      return '<div class="flex gap-4 overflow-x-auto pb-4">' +
+        Data.CHANGE_STAGES.map((stage) => {
+          const list = grouped[stage] || [];
+          const cards = list.length
+            ? list.map((c) => UI.changeCard(c)).join('')
+            : '<div class="flex flex-1 items-center justify-center rounded-xl border border-dashed border-themed py-6 text-xs text-muted">' + t('changes.empty') + '</div>';
+          return '<div class="flex w-80 shrink-0 flex-col rounded-2xl border border-themed bg-card-bg p-3 surface-card">' +
+            '<div class="mb-3 flex items-center justify-between"><div class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full" style="background-color:' + Data.CHANGE_STAGE_COLOR[stage] + '"></span><span class="text-sm font-semibold text-heading">' + t('changeStatuses.' + stage) + '</span><span class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-muted dark:bg-gray-800">' + list.length + '</span></div></div>' +
+            '<div class="flex flex-1 flex-col gap-2.5" style="min-height:80px">' + cards + '</div></div>';
+        }).join('') + '</div>';
+    }
+
+    window.onChangeApprove = function (id) {
+      const t = UI.t;
+      const c = Itsm.getChange(id);
+      const user = Auth.getUser();
+      Itsm.approveChange(id, (user && user.name) || 'Aprovador');
+      UI.notify(t('changes.approved', { ref: c.ref }), 'success');
+    };
+
+    window.onChangeOpen = function (id) {
+      const t = UI.t;
+      const c = Itsm.getChange(id);
+      if (!c) return;
+      const affected = c.assetIds.map((aid) => Itsm.getAsset(aid)).filter(Boolean);
+      const affectedBlock = affected.length
+        ? '<div><h4 class="mb-2 text-sm font-semibold text-heading">' + t('changes.affectedAssets') + '</h4><ul class="space-y-2">' +
+          affected.map((a) => '<li class="flex items-center gap-2 rounded-lg border border-themed px-3 py-2 text-sm">' + UI.icon('layers', { size: 14, className: 'text-muted' }) + '<span class="font-medium text-body">' + a.name + '</span><span class="text-xs text-muted">· ' + a.tag + '</span></li>').join('') + '</ul></div>'
+        : '';
+      const approveBtn = c.status === 'solicitada'
+        ? '<button type="button" data-approve="' + c.id + '" class="inline-flex items-center gap-1.5 rounded-lg bg-brand-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-600">' + UI.icon('check', { size: 14, strokeWidth: 2.5 }) + ' ' + t('changes.approve') + '</button>'
+        : '';
+      const stageBtns = Data.CHANGE_STAGES.map((stage) =>
+        '<button type="button" data-move-stage="' + stage + '" ' + (stage === c.status ? 'disabled' : '') + ' class="rounded-lg border px-3 py-1.5 text-sm font-medium transition ' + (stage === c.status ? 'border-brand-500 bg-brand-50 text-brand-600 dark:bg-brand-500/15' : 'border-themed text-body hover:bg-gray-50 dark:hover:bg-gray-800') + '">' + t('changeStatuses.' + stage) + '</button>'
+      ).join('');
+
+      const body =
+        '<div class="space-y-6">' +
+        '<div><div class="flex flex-wrap items-center gap-2"><span class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-body dark:bg-gray-800">' + t('changeTypes.' + c.type) + '</span>' + UI.riskBadge(c.risk) + '</div><h3 class="mt-3 text-lg font-semibold text-heading">' + c.title + '</h3><p class="mt-1 text-sm text-muted">' + c.description + '</p></div>' +
+        '<dl class="grid grid-cols-2 gap-4 rounded-xl border border-themed p-4 text-sm">' +
+        '<div><dt class="text-xs text-muted">' + t('changes.columns.requester') + '</dt><dd class="mt-0.5 font-medium text-body">' + c.requester + '</dd></div>' +
+        '<div><dt class="text-xs text-muted">' + t('changes.columns.approver') + '</dt><dd class="mt-0.5 font-medium text-body">' + (c.approver || '—') + '</dd></div>' +
+        '<div><dt class="text-xs text-muted">' + t('changes.window') + '</dt><dd class="mt-0.5 font-medium text-body">' + UI.fmtDate(c.windowStart) + '</dd></div>' +
+        '<div><dt class="text-xs text-muted">' + t('changes.columns.status') + '</dt><dd class="mt-0.5 font-medium text-body">' + t('changeStatuses.' + c.status) + '</dd></div>' +
+        '</dl>' + affectedBlock +
+        '<div><h4 class="mb-2 text-sm font-semibold text-heading">' + t('changes.advance') + '</h4><div class="flex flex-wrap gap-2">' + approveBtn + stageBtns + '</div></div>' +
+        '</div>';
+
+      const wrap = document.getElementById('change-drawer');
+      wrap.querySelector('[data-drawer-title]').textContent = c.ref;
+      wrap.querySelector('[data-drawer-body]').innerHTML = body;
+      wrap.querySelectorAll('[data-move-stage]').forEach((b) => b.addEventListener('click', () => {
+        const stage = b.getAttribute('data-move-stage');
+        Itsm.moveChangeStage(c.id, stage);
+        UI.notify(t('changes.moved', { stage: t('changeStatuses.' + stage) }), 'success');
+        UI.closeDrawer('change-drawer');
+      }));
+      const ap = wrap.querySelector('[data-approve]');
+      if (ap) ap.addEventListener('click', () => { onChangeApprove(c.id); UI.closeDrawer('change-drawer'); });
+      UI.openDrawer('change-drawer');
+    };
+
+    window.renderPage = function () {
+      const t = UI.t;
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({ title: t('changes.title'), subtitle: t('changes.subtitle'), crumbs: [{ label: t('appNav.dashboard'), href: 'app.html' }, { label: t('changes.title') }] }) +
+        '<div id="board-wrap">' + renderBoard() + '</div>' +
+        UI.drawer('change-drawer', {});
+    };
+
+    Itsm.subscribe(function () {
+      const wrap = document.getElementById('board-wrap');
+      if (wrap) wrap.innerHTML = renderBoard();
+    });
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

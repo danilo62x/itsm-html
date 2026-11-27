@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>ITSM — Ativos &amp; Service Desk</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/itsm.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    function tableColumns() {
+      const t = UI.t;
+      return [
+        { key: 'title', header: t('incidents.columns.title'), render: (i) => {
+          const asset = Itsm.getAsset(i.assetId);
+          return '<div><p class="font-medium text-heading">' + i.title + '</p><p class="text-xs text-muted">' + i.ref + ' · ' + i.requester + (asset ? ' · ' + asset.tag : '') + '</p></div>';
+        } },
+        { key: 'priority', header: t('incidents.columns.priority'), render: (i) => UI.priorityPill(i.priority) },
+        { key: 'status', header: t('incidents.columns.status'), render: (i) => UI.incidentStatusPill(i.status) },
+        { key: 'sla', header: t('incidents.columns.sla'), sortable: false, render: (i) => UI.slaBadge(i) },
+        { key: 'assignee', header: t('incidents.columns.assignee'), render: (i) => i.assignee || t('incidents.unassigned') },
+        { key: 'actions', header: '', sortable: false, render: () =>
+          '<span class="inline-flex items-center gap-1 text-sm font-medium text-brand-600">' + t('common.details') + UI.icon('chevron-right', { size: 14 }) + '</span>' },
+      ];
+    }
+
+    function openIncidentDrawer(id) {
+      const t = UI.t;
+      const inc = Itsm.getIncident(id);
+      if (!inc) return;
+      const asset = Itsm.getAsset(inc.assetId);
+      const assetBlock = asset
+        ? '<div class="flex items-center gap-3 rounded-xl border border-themed p-3">' + UI.assetTypeIcon(asset.type, { boxed: true }) + '<div><p class="text-sm font-medium text-heading">' + asset.name + '</p><p class="text-xs text-muted">' + asset.tag + ' · ' + asset.manufacturer + '</p></div></div>'
+        : '<p class="rounded-xl border border-dashed border-themed p-3 text-sm text-muted">' + t('incidents.noAsset') + '</p>';
+      const assignOpts = '<option value="">' + t('incidents.unassigned') + '</option>' + Data.TEAM_MEMBERS.map((m) => '<option value="' + m + '" ' + (m === inc.assignee ? 'selected' : '') + '>' + m + '</option>').join('');
+      const statusBtns = Data.INCIDENT_STATUSES.map((st) =>
+        '<button type="button" data-set-status="' + st + '" ' + (st === inc.status ? 'disabled' : '') + ' class="rounded-lg border px-3 py-1.5 text-sm font-medium transition ' + (st === inc.status ? 'border-brand-500 bg-brand-50 text-brand-600 dark:bg-brand-500/15' : 'border-themed text-body hover:bg-gray-50 dark:hover:bg-gray-800') + '">' + t('incidentStatuses.' + st) + '</button>'
+      ).join('');
+
+      const body =
+        '<div class="space-y-6">' +
+        '<div><div class="flex flex-wrap items-center gap-2">' + UI.priorityPill(inc.priority) + UI.incidentStatusPill(inc.status) + UI.slaBadge(inc) + '</div><h3 class="mt-3 text-lg font-semibold text-heading">' + inc.title + '</h3><p class="mt-1 text-sm text-muted">' + inc.description + '</p></div>' +
+        '<dl class="grid grid-cols-2 gap-4 rounded-xl border border-themed p-4 text-sm">' +
+        '<div><dt class="text-xs text-muted">' + t('incidents.columns.requester') + '</dt><dd class="mt-0.5 font-medium text-body">' + inc.requester + '</dd></div>' +
+        '<div><dt class="text-xs text-muted">' + t('incidents.category') + '</dt><dd class="mt-0.5 font-medium text-body">' + t('incidentCategories.' + inc.category) + '</dd></div>' +
+        '<div><dt class="text-xs text-muted">' + t('incidents.createdAt') + '</dt><dd class="mt-0.5 font-medium text-body">' + UI.fmtDate(inc.createdAt) + '</dd></div>' +
+        '<div><dt class="text-xs text-muted">' + t('incidents.resolutionDue') + '</dt><dd class="mt-0.5 font-medium text-body">' + UI.fmtDate(inc.resolutionDue) + '</dd></div>' +
+        '</dl>' +
+        '<div><h4 class="mb-2 text-sm font-semibold text-heading">' + t('incidents.linkedAsset') + '</h4>' + assetBlock + '</div>' +
+        '<div><label class="mb-2 block text-sm font-semibold text-heading">' + t('incidents.columns.assignee') + '</label><select data-assign class="h-10 w-full rounded-lg border border-themed bg-card-bg px-3 text-sm text-body focus-ring surface-card">' + assignOpts + '</select></div>' +
+        '<div><h4 class="mb-2 text-sm font-semibold text-heading">' + t('incidents.changeStatus') + '</h4><div class="flex flex-wrap gap-2">' + statusBtns + '</div></div>' +
+        '</div>';
+
+      const wrap = document.getElementById('incident-drawer');
+      wrap.querySelector('[data-drawer-title]').textContent = inc.ref;
+      wrap.querySelector('[data-drawer-body]').innerHTML = body;
+      wrap.querySelector('[data-assign]').addEventListener('change', function () {
+        Itsm.assignIncident(inc.id, this.value || null);
+        UI.notify(t('incidents.assigned'), 'success');
+        UI.closeDrawer('incident-drawer');
+      });
+      wrap.querySelectorAll('[data-set-status]').forEach((b) => b.addEventListener('click', () => {
+        Itsm.setIncidentStatus(inc.id, b.getAttribute('data-set-status'));
+        UI.notify(t('incidents.statusChanged'), 'success');
+        UI.closeDrawer('incident-drawer');
+      }));
+      UI.openDrawer('incident-drawer');
+    }
+
+    window.onFilterChange = function () {
+      document.getElementById('filterbar-wrap').innerHTML = UI.filterBar('incidents');
+      UI.setTableRows('incidents-table', Query.filterIncidents(Itsm.get().incidents, Itsm.get().incidentFilters));
+    };
+
+    window.renderPage = function () {
+      const t = UI.t;
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({ title: t('incidents.title'), subtitle: t('incidents.subtitle'), crumbs: [{ label: t('appNav.dashboard'), href: 'app.html' }, { label: t('incidents.title') }] }) +
+        '<div id="filterbar-wrap">' + UI.filterBar('incidents') + '</div>' +
+        UI.dataTable({ id: 'incidents-table', columns: tableColumns(), rows: Query.filterIncidents(Itsm.get().incidents, Itsm.get().incidentFilters), pageSize: 10, onRowClick: openIncidentDrawer }) +
+        UI.drawer('incident-drawer', {});
+      UI.renderTable('incidents-table');
+    };
+
+    Itsm.subscribe(function () {
+      if (document.getElementById('incidents-table')) UI.setTableRows('incidents-table', Query.filterIncidents(Itsm.get().incidents, Itsm.get().incidentFilters));
+    });
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

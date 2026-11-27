@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>ITSM — Ativos &amp; Service Desk</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/itsm.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    let charts = [];
+
+    window.renderPage = function () {
+      const t = UI.t;
+      const assets = Itsm.get().assets;
+      const byDept = Query.inventoryByDepartment(assets);
+      const valuePerType = Query.valueByType(assets);
+
+      const valueCards = valuePerType.map((v) =>
+        '<div class="surface-card rounded-2xl border p-4"><div class="flex items-center gap-2 text-brand-500">' + UI.assetTypeIcon(v.type, { size: 18 }) + '<span class="text-xs font-medium text-muted">' + t('assetTypes.' + v.type) + '</span></div><p class="mt-2 text-lg font-bold text-heading">' + UI.fmtCurrency(v.value) + '</p></div>'
+      ).join('');
+
+      const matrixHead = '<th class="px-5 py-3 font-medium">' + t('inventory.department') + '</th>' +
+        Data.ASSET_TYPES.map((ty) => '<th class="px-3 py-3 text-center font-medium">' + t('assetTypes.' + ty) + '</th>').join('') +
+        '<th class="px-5 py-3 text-right font-medium">' + t('inventory.total') + '</th>';
+      const matrixRows = byDept.map((d) =>
+        '<tr class="border-b border-themed last:border-0"><td class="px-5 py-3 font-medium text-heading">' + t('departments.' + d.nameKey) + '</td>' +
+        Data.ASSET_TYPES.map((ty) => '<td class="px-3 py-3 text-center text-body">' + (d.byType[ty] || '<span class="text-gray-300 dark:text-gray-700">—</span>') + '</td>').join('') +
+        '<td class="px-5 py-3 text-right font-semibold text-heading">' + d.total + '</td></tr>'
+      ).join('');
+
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({ title: t('inventory.title'), subtitle: t('inventory.subtitle'), crumbs: [{ label: t('appNav.dashboard'), href: 'app.html' }, { label: t('inventory.title') }] }) +
+        '<div class="grid grid-cols-1 gap-5 xl:grid-cols-2">' +
+        '<div class="surface-card rounded-2xl border p-5"><h3 class="text-base font-semibold text-heading">' + t('inventory.byDepartment') + '</h3><div class="mt-4" id="chart-dept"></div></div>' +
+        '<div class="surface-card rounded-2xl border p-5"><h3 class="text-base font-semibold text-heading">' + t('inventory.byType') + '</h3><div class="mt-4" id="chart-type"></div></div>' +
+        '</div>' +
+        '<div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">' + valueCards + '</div>' +
+        '<div class="surface-card mt-5 overflow-hidden rounded-2xl border"><div class="border-b border-themed px-5 py-4"><h3 class="text-base font-semibold text-heading">' + t('inventory.matrixTitle') + '</h3></div><div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead><tr class="border-b border-themed text-muted">' + matrixHead + '</tr></thead><tbody>' + matrixRows + '</tbody></table></div></div>';
+
+      renderCharts();
+    };
+
+    function renderCharts() {
+      if (typeof ApexCharts === 'undefined') return;
+      charts.forEach((c) => c.destroy());
+      charts = [];
+      const t = UI.t;
+      const assets = Itsm.get().assets;
+      const byDept = Query.inventoryByDepartment(assets);
+      const byType = Query.assetsByType(assets);
+      const dark = UIState.get().darkMode;
+      const baseText = dark ? '#98a2b3' : '#667085';
+      const grid = dark ? '#1f2937' : '#e4e7ec';
+      const common = {
+        chart: { fontFamily: 'Outfit, sans-serif', toolbar: { show: false }, foreColor: baseText },
+        grid: { borderColor: grid, strokeDashArray: 3 },
+        tooltip: { theme: dark ? 'dark' : 'light' },
+      };
+
+      const deptEl = document.getElementById('chart-dept');
+      if (deptEl) {
+        const c = new ApexCharts(deptEl, Object.assign({}, common, {
+          chart: Object.assign({}, common.chart, { type: 'bar', height: 320, stacked: true }),
+          series: Data.ASSET_TYPES.map((type) => ({ name: t('assetTypes.' + type), data: byDept.map((d) => d.byType[type]) })),
+          xaxis: { categories: byDept.map((d) => t('departments.' + d.nameKey)) },
+          plotOptions: { bar: { borderRadius: 3, columnWidth: '55%' } },
+          legend: { position: 'top' },
+          dataLabels: { enabled: false },
+          colors: ['#465fff', '#0ba5ec', '#f79009', '#12b76a', '#7592ff', '#f04438'],
+        }));
+        c.render(); charts.push(c);
+      }
+
+      const typeEl = document.getElementById('chart-type');
+      if (typeEl) {
+        const c = new ApexCharts(typeEl, Object.assign({}, common, {
+          chart: Object.assign({}, common.chart, { type: 'bar', height: 320 }),
+          series: [{ name: t('inventory.count'), data: byType.map((x) => x.count) }],
+          xaxis: { categories: byType.map((x) => t('assetTypes.' + x.type)) },
+          plotOptions: { bar: { horizontal: true, borderRadius: 4, barHeight: '55%' } },
+          colors: ['#465fff'],
+          dataLabels: { enabled: true },
+          legend: { show: false },
+        }));
+        c.render(); charts.push(c);
+      }
+    }
+
+    window.onThemeChange = renderCharts;
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

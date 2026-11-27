@@ -1,0 +1,463 @@
+{
+  "brand": "Nimbus IT",
+  "common": {
+    "search": "Search",
+    "clear": "Clear",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "create": "Create",
+    "details": "Details",
+    "viewAll": "View all",
+    "previous": "Previous",
+    "next": "Next",
+    "noResults": "No results found",
+    "showing": "Showing {{from}}–{{to}} of {{total}}",
+    "theme": "Theme"
+  },
+  "nav": {
+    "features": "Features",
+    "pricing": "Pricing",
+    "about": "About",
+    "contact": "Contact",
+    "login": "Sign in",
+    "appArea": "IT area"
+  },
+  "appNav": {
+    "main": "Main",
+    "manage": "Manage",
+    "system": "System",
+    "dashboard": "Dashboard",
+    "assets": "Assets / CMDB",
+    "incidents": "Incidents",
+    "changes": "Changes",
+    "licenses": "Licenses",
+    "inventory": "Inventory",
+    "settings": "Settings",
+    "collapse": "Collapse menu",
+    "logout": "Sign out",
+    "notifications": "Notifications",
+    "searchPlaceholder": "Search assets, incidents...",
+    "proTitle": "CMDB",
+    "proDesc": "Keep your inventory up to date",
+    "manageCmdb": "Manage assets"
+  },
+  "notifications": {
+    "newIncident": "New incident {{name}}",
+    "slaBreach": "SLA breached on {{name}}",
+    "changeApproval": "Change {{name}} awaiting approval"
+  },
+  "assetTypes": {
+    "notebook": "Laptop",
+    "desktop": "Desktop",
+    "servidor": "Server",
+    "rede": "Network",
+    "mobile": "Mobile",
+    "software": "Software"
+  },
+  "assetStatuses": {
+    "em-uso": "In use",
+    "estoque": "In stock",
+    "manutencao": "Maintenance",
+    "baixado": "Retired"
+  },
+  "incidentStatuses": {
+    "aberto": "Open",
+    "em-andamento": "In progress",
+    "resolvido": "Resolved"
+  },
+  "priorities": {
+    "baixa": "Low",
+    "media": "Medium",
+    "alta": "High",
+    "critica": "Critical"
+  },
+  "incidentCategories": {
+    "hardware": "Hardware",
+    "software": "Software",
+    "rede": "Network",
+    "acesso": "Access",
+    "email": "Email",
+    "seguranca": "Security"
+  },
+  "changeTypes": {
+    "normal": "Normal",
+    "emergencial": "Emergency",
+    "padrao": "Standard"
+  },
+  "changeStatuses": {
+    "solicitada": "Requested",
+    "aprovada": "Approved",
+    "em-implementacao": "Implementing",
+    "concluida": "Completed"
+  },
+  "risks": {
+    "baixo": "Low risk",
+    "medio": "Medium risk",
+    "alto": "High risk"
+  },
+  "licenseStatuses": {
+    "ativa": "Active",
+    "a-vencer": "Expiring",
+    "vencida": "Expired"
+  },
+  "departments": {
+    "it": "IT",
+    "finance": "Finance",
+    "hr": "HR",
+    "sales": "Sales",
+    "marketing": "Marketing",
+    "operations": "Operations"
+  },
+  "sla": {
+    "met": "SLA met",
+    "dueIn": "Due in {{time}}",
+    "breachedBy": "Breached {{time}} ago",
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h"
+  },
+  "landing": {
+    "hero": {
+      "badge": "Complete ITSM platform",
+      "title": "Manage assets, incidents and changes in one place",
+      "subtitle": "From IT inventory to the service desk: control your CMDB, meet SLAs and keep licenses and contracts on track.",
+      "ctaPrimary": "Open dashboard",
+      "ctaSecondary": "Explore features",
+      "noCard": "No credit card · Instant demo"
+    },
+    "stats": {
+      "assets": "Managed assets",
+      "sla": "SLA compliance",
+      "incidents": "Incident reduction",
+      "uptime": "Uptime"
+    },
+    "features": {
+      "title": "Everything your IT team needs",
+      "subtitle": "An integrated suite for IT asset and service management.",
+      "items": {
+        "cmdb": { "title": "Inventory & CMDB", "desc": "Register every asset with tag, status, owner and history." },
+        "incidents": { "title": "Incidents with SLA", "desc": "Log, prioritize and track incidents with automatic deadlines." },
+        "changes": { "title": "Change management", "desc": "Approval flow with risk assessment and maintenance windows." },
+        "licenses": { "title": "Licenses & contracts", "desc": "Track used/total and get alerts before every renewal." },
+        "inventory": { "title": "Inventory by area", "desc": "See asset distribution across departments and types." },
+        "security": { "title": "Security & control", "desc": "Audit trails, permissions and full fleet visibility." }
+      }
+    },
+    "how": {
+      "title": "How it works",
+      "subtitle": "Start managing your IT fleet in minutes.",
+      "steps": {
+        "s1": { "title": "Register your assets", "desc": "Import or add your equipment to the CMDB." },
+        "s2": { "title": "Track incidents", "desc": "Link incidents to assets and meet SLAs." },
+        "s3": { "title": "Control changes", "desc": "Approve changes and keep licenses always valid." }
+      }
+    },
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "q1": "Do I need to install anything?",
+      "a1": "No. It's a 100% in-browser demo with sample data persisted locally.",
+      "q2": "Is the data real?",
+      "a2": "The data is fictional and demonstrates asset management and service desk flows.",
+      "q3": "Can I use it in Portuguese, English and Spanish?",
+      "a3": "Yes, the interface is fully translated to pt-BR, English and Spanish."
+    },
+    "cta": {
+      "title": "Ready to organize your IT?",
+      "subtitle": "Get started now and gain full visibility over your asset fleet.",
+      "button": "Create free account"
+    },
+    "footer": {
+      "tagline": "ITSM and IT asset management platform for teams that want full control.",
+      "rights": "All rights reserved.",
+      "docs": "Documentation",
+      "help": "Help",
+      "privacy": "Privacy"
+    }
+  },
+  "features": {
+    "title": "Platform features",
+    "subtitle": "Everything you need to manage the lifecycle of your IT assets and services.",
+    "detail": {
+      "discovery": { "title": "Asset discovery", "desc": "Map hardware and software with detailed specs." },
+      "sla": { "title": "Automatic SLAs", "desc": "Deadlines by priority with real-time breach alerts." },
+      "reports": { "title": "Reports & dashboards", "desc": "Incident, asset and license metrics in one place." },
+      "automation": { "title": "Change workflows", "desc": "Standardized approval, implementation and completion." }
+    }
+  },
+  "pricing": {
+    "title": "Plans for every IT size",
+    "subtitle": "Pick the right plan and scale as your operation grows.",
+    "popular": "Most popular",
+    "free": "Free",
+    "perAgent": "/agent/month",
+    "cta": "Get started",
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "desc": "For small teams starting to organize IT.",
+        "features": { "f1": "Up to 100 assets", "f2": "Unlimited incidents", "f3": "1 administrator" }
+      },
+      "team": {
+        "name": "Team",
+        "desc": "For growing IT teams.",
+        "features": { "f1": "Unlimited assets", "f2": "Change management", "f3": "License control", "f4": "Custom SLAs", "f5": "Advanced reports" }
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "desc": "For large fleets with strict governance.",
+        "features": { "f1": "Everything in Team", "f2": "SSO & SAML", "f3": "Audit trails", "f4": "Full API", "f5": "Dedicated support", "f6": "Contractual SLA" }
+      }
+    },
+    "faq": {
+      "q1": "Can I change plans later?",
+      "a1": "Yes, you can upgrade or downgrade at any time.",
+      "q2": "Is there a trial period?",
+      "a2": "The Starter plan is free forever, no card required.",
+      "q3": "How does billing work?",
+      "a3": "Billing is monthly per agent, with a discount on the annual plan."
+    }
+  },
+  "about": {
+    "title": "About Nimbus IT",
+    "subtitle": "We help IT teams gain control and visibility over their assets and services.",
+    "stats": {
+      "founded": "Founded",
+      "customers": "Customers",
+      "assets": "Managed assets",
+      "countries": "Countries"
+    },
+    "missionTitle": "Our mission",
+    "missionBody": "We believe IT management should be simple, transparent and data-driven. Our platform unifies CMDB, incidents, changes and licenses so your team can focus on what matters: keeping operations running.",
+    "values": {
+      "reliability": { "title": "Reliability", "desc": "Availability and accuracy first." },
+      "speed": { "title": "Agility", "desc": "Resolve incidents and changes quickly." },
+      "people": { "title": "People", "desc": "Technology serving teams." }
+    }
+  },
+  "contact": {
+    "title": "Talk to us",
+    "subtitle": "Ask about the platform or request a demo.",
+    "info": {
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "addressValue": "1000 Paulista Ave — São Paulo, BR"
+    },
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "send": "Send message",
+      "sending": "Sending...",
+      "success": "Message sent successfully!",
+      "errors": {
+        "name": "Enter your name",
+        "email": "Enter a valid email",
+        "subject": "Enter the subject",
+        "message": "The message must be at least 10 characters"
+      }
+    }
+  },
+  "auth": {
+    "loginTitle": "Sign in to the dashboard",
+    "loginSubtitle": "Log in with your IT team account.",
+    "loginCta": "Sign in",
+    "loggingIn": "Signing in...",
+    "loginError": "Could not sign in. Check your details.",
+    "loginSuccess": "Welcome back!",
+    "registerTitle": "Create account",
+    "registerSubtitle": "Start managing your IT fleet.",
+    "registerCta": "Create account",
+    "registering": "Creating...",
+    "registerSuccess": "Account created successfully!",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "remember": "Remember me",
+    "forgot": "Forgot password",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "agree": "I agree to the terms of use and privacy policy.",
+    "errors": { "agree": "You must accept the terms to continue." },
+    "demoTitle": "Demo account",
+    "demoHint": "Any email/password also works."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Hi, {{name}}. Here's your IT overview.",
+    "kpis": {
+      "openIncidents": "Open incidents",
+      "activeAssets": "Active assets",
+      "sla": "SLA compliance",
+      "pendingChanges": "Pending changes",
+      "breached": "{{count}} with breached SLA",
+      "expiring": "{{count}} expiring licenses"
+    },
+    "incidentsTitle": "Incidents over period",
+    "assetsByType": "Assets by type",
+    "recentIncidents": "Recent incidents",
+    "expiringLicenses": "Expiring licenses",
+    "opened": "Opened",
+    "resolved": "Resolved",
+    "period": { "week": "Week", "month": "Month" }
+  },
+  "assets": {
+    "title": "Assets / CMDB",
+    "subtitle": "Complete inventory of configuration items.",
+    "new": "New asset",
+    "newTitle": "Register asset",
+    "editTitle": "Edit asset",
+    "create": "Register",
+    "created": "Asset registered successfully!",
+    "updated": "Asset updated!",
+    "statusChanged": "Asset status updated!",
+    "searchPlaceholder": "Search by name, tag, manufacturer...",
+    "namePlaceholder": "Dell Latitude Laptop",
+    "noOwner": "No owner",
+    "manufacturer": "Manufacturer",
+    "model": "Model",
+    "acquiredAt": "Acquired",
+    "warranty": "Warranty until",
+    "specs": "Specifications",
+    "history": "History",
+    "quickStatus": "Change status",
+    "columns": {
+      "asset": "Asset",
+      "tag": "Asset tag",
+      "type": "Type",
+      "status": "Status",
+      "owner": "Owner",
+      "department": "Department",
+      "cost": "Cost"
+    },
+    "events": {
+      "created": "Asset created ({{detail}})",
+      "assigned": "Assigned to {{detail}}",
+      "maintenance": "Maintenance: {{detail}}",
+      "status": "Status changed to {{detail}}",
+      "note": "{{detail}}"
+    },
+    "filters": {
+      "allTypes": "All types",
+      "allStatuses": "All statuses",
+      "allDepartments": "All departments"
+    },
+    "errors": {
+      "tag": "Enter the asset tag",
+      "name": "Enter the asset name",
+      "cost": "Enter a valid cost"
+    }
+  },
+  "incidents": {
+    "title": "Incidents",
+    "subtitle": "Log and track incidents with SLA.",
+    "searchPlaceholder": "Search by title, ref, requester...",
+    "unassigned": "Unassigned",
+    "assigned": "Assignee updated!",
+    "statusChanged": "Status updated!",
+    "category": "Category",
+    "createdAt": "Opened",
+    "resolutionDue": "Resolution due",
+    "linkedAsset": "Linked asset",
+    "noAsset": "No asset linked to this incident.",
+    "changeStatus": "Change status",
+    "columns": {
+      "title": "Incident",
+      "priority": "Priority",
+      "status": "Status",
+      "sla": "SLA",
+      "assignee": "Assignee",
+      "requester": "Requester"
+    },
+    "filters": {
+      "allStatuses": "All statuses",
+      "allPriorities": "All priorities",
+      "allCategories": "All categories"
+    }
+  },
+  "changes": {
+    "title": "Changes",
+    "subtitle": "Change request board by status.",
+    "approve": "Approve",
+    "approved": "Change {{ref}} approved!",
+    "moved": "Moved to {{stage}}",
+    "empty": "No changes",
+    "advance": "Advance stage",
+    "window": "Maintenance window",
+    "affectedAssets": "Affected assets",
+    "columns": {
+      "requester": "Requester",
+      "approver": "Approver",
+      "status": "Status"
+    }
+  },
+  "licenses": {
+    "title": "Licenses & Contracts",
+    "subtitle": "Track usage, expiries and costs.",
+    "renew": "Renew",
+    "renewed": "{{software}} renewed for 12 months!",
+    "inDays": "In {{count}} days",
+    "expiredAgo": "Expired {{count}} days ago",
+    "kpis": {
+      "total": "Licenses",
+      "seats": "Seats in use",
+      "expiring": "Expiring (30d)",
+      "annualCost": "Annual cost"
+    },
+    "filters": { "all": "All" },
+    "columns": {
+      "software": "Software",
+      "usage": "Usage",
+      "expiry": "Expiry",
+      "cost": "Annual cost"
+    }
+  },
+  "inventory": {
+    "title": "Inventory",
+    "subtitle": "Asset distribution by department and type.",
+    "byDepartment": "Assets by department",
+    "byType": "Assets by type",
+    "count": "Count",
+    "matrixTitle": "Department x type matrix",
+    "department": "Department",
+    "total": "Total"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your profile, organization and preferences.",
+    "saved": "Changes saved!",
+    "tabs": {
+      "profile": "Profile",
+      "org": "Organization",
+      "categories": "Categories",
+      "notifications": "Notifications"
+    },
+    "profile": { "name": "Name", "email": "Email", "role": "Role" },
+    "org": { "name": "Organization name", "domain": "Domain", "timezone": "Timezone" },
+    "categories": { "desc": "Incident categories available in your organization." },
+    "notifications": {
+      "slaBreach": { "title": "SLA breach", "desc": "Notify when an incident breaches its deadline." },
+      "newIncident": { "title": "New incident", "desc": "Notify on every new incident logged." },
+      "changeApproval": { "title": "Change approval", "desc": "Notify when a change awaits approval." },
+      "weeklyReport": { "title": "Weekly report", "desc": "Receive a weekly summary by email." }
+    },
+    "resetTitle": "Reset demo data",
+    "resetDesc": "Returns all assets, incidents, changes and licenses to the initial state.",
+    "resetButton": "Reset",
+    "resetDone": "Demo data reset!"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "desc": "The page you are looking for doesn't exist or was moved.",
+    "home": "Go home",
+    "dashboard": "Go to dashboard"
+  },
+  "cookie": {
+    "title": "We use cookies",
+    "desc": "We use cookies to improve your experience.",
+    "policy": "Cookie policy",
+    "accept": "Accept",
+    "decline": "Decline"
+  }
+}
